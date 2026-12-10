@@ -27,7 +27,7 @@ The home page owns one primary heading. Its content then proceeds through:
 1. a hero introducing solutions for construction, industrial and project-based work;
 2. a service section containing the six approved portable-sanitation categories followed by a distinct featured block for surveillance-cabin hire;
 3. a workflow section describing planning, preparation, scheduled service and final inspection;
-4. a safety section describing protective equipment, procedures and continuous training;
+4. a safety section describing protective equipment, procedures and continuous training, followed by a full-width callout about operations in Vaca Muerta;
 5. an about section covering the family business, its history, its operating principles and location-dependent service in Vaca Muerta from the Rincón de los Sauces base;
 6. a compact selection of field photographs with a link to the complete gallery;
 7. a client section containing approved references to previous work, with supplied logos where authorised, directly before the footer.
@@ -39,6 +39,10 @@ On wide viewports, the hero occupies the viewport height remaining beneath the s
 ## Calls to action
 
 The hero calls to action continue to navigate to relevant information within the page. A persistent WhatsApp action uses the approved `+54 9 299 615-7699` Rincón de los Sauces destination as the primary direct-contact channel, without a prefilled message. The approved Villa Constitución telephone and WhatsApp destination, email and Instagram channels remain published in the footer.
+
+The Vaca Muerta callout describes BQ's preparation for operations in the area, including oil industry safety standards, personnel and vehicle authorisations, and the use of document control platforms required by customers. It does not assert blanket authorisation for all sites. Project enquiries use the same approved Rincón de los Sauces WhatsApp destination. The callout stays within the safety section and introduces no new page or navigation item.
+
+The explanatory copy and document icon reuse the teal and amber gradients of the logistics service cards. On wide screens, the dark brand panel containing the closing statement and WhatsApp action shares the right-hand column with the safety principles card above. On narrow screens, the panel stacks below the copy.
 
 The initial home page has no separate contact section. The footer is the canonical contact boundary; if primary navigation gains a `Contacto` destination later, its fragment must target the footer rather than introduce a duplicate section.
 
@@ -76,7 +80,7 @@ One catalogue defines valid theme identifiers. A small, hash-authorised script i
 
 The hero shows the backdrop still immediately and introduces the text and actions through an opacity-and-translation stagger. Its two decorative clips alternate in a loop with a short crossfade, play muted and inline, and run only while the hero is visible and motion is permitted. One control pauses the active clip and any ongoing fade. The still or last visible frame remains in place if playback is unavailable or autoplay is blocked. Where motion is permitted, the visitor can start blocked playback manually. Remaining sections enter once from below or alternating inline directions with a slower deceleration curve. Content is visible by default; JavaScript adds the concealed preparation state only after the document is available, so a missing or failed client runtime does not remove information.
 
-When reduced motion is requested, all reveal boundaries remain immediately visible, transforms and reveal transitions are absent, smooth scrolling is disabled and the client carousel cannot rotate automatically.
+When motion is allowed, a subtle amber halo pulses around the Vaca Muerta callout's perimeter once every 3.2 seconds without moving surrounding content. When reduced motion is requested, the halo does not animate, all reveal boundaries remain immediately visible, transforms and reveal transitions are absent, smooth scrolling is disabled and the client carousel cannot rotate automatically.
 
 ## Client carousel
 
