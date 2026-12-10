@@ -7,9 +7,12 @@
 }
 
 html {
-  min-width: 20rem;
   color-scheme: light;
   scroll-behavior: smooth;
+}
+
+html:has(#field-gallery-viewer[open]) {
+  overflow: hidden;
 }
 
 body {
