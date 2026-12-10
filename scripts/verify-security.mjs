@@ -9,6 +9,7 @@ import {
   PERMISSIONS_POLICY,
   SECURITY_RESPONSE_HEADERS,
 } from '../config/security-policy.config.mjs';
+import { THEME_BOOTSTRAP_SCRIPT } from '../config/theme-bootstrap.integration.mjs';
 
 /**
  * @description Identifies the static build directory verified after Astro completes.
@@ -191,6 +192,29 @@ function verifyInlineElementHashes(
 }
 
 /**
+ * @description Requires the theme bootstrap to run as one classic head script after the CSP is available.
+ * @param {string} html Generated document source.
+ * @param {number} policyIndex Starting position of the generated CSP meta element.
+ * @param {string} documentLabel Human-readable generated document path.
+ * @returns {void} Nothing when the first-paint bootstrap remains in the generated head.
+ */
+function verifyThemeBootstrap(html, policyIndex, documentLabel) {
+  /** @description Expected classic script with no asynchronous or module attributes. */
+  const element = `<script>${THEME_BOOTSTRAP_SCRIPT}</script>`;
+  /** @description Position where the saved theme is applied synchronously. */
+  const scriptIndex = html.indexOf(element);
+  /** @description Boundary after which page content can begin parsing. */
+  const headEnd = html.search(/<\/head\s*>/iu);
+
+  assertSecurityInvariant(
+    scriptIndex > policyIndex &&
+      scriptIndex < headEnd &&
+      scriptIndex === html.lastIndexOf(element),
+    `${documentLabel} must contain one synchronous theme bootstrap in the CSP-protected head.`,
+  );
+}
+
+/**
  * @description Verifies one generated HTML document against the repository security contract.
  * @param {string} html Generated document source.
  * @param {string} documentLabel Human-readable generated document path.
@@ -229,6 +253,7 @@ export function verifyHtmlSecurity(html, documentLabel) {
     documentLabel,
   );
   verifyInlineElementHashes(html, policy, 'style', 'style-src', documentLabel);
+  verifyThemeBootstrap(html, policyElements[0].index, documentLabel);
 }
 
 /**

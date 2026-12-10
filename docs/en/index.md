@@ -25,7 +25,8 @@ The main source tree is:
 ```text
 bq-rincon/
 ├── config/
-│   └── security-policy.config.mjs
+│   ├── security-policy.config.mjs
+│   └── theme-bootstrap.integration.mjs
 ├── public/
 │   ├── favicon.svg
 │   └── videos/
@@ -50,7 +51,8 @@ bq-rincon/
 │   │   │   ├── floating-actions.astro
 │   │   │   ├── site-footer.astro
 │   │   │   ├── site-header.astro
-│   │   │   └── site-navigation.astro
+│   │   │   ├── site-navigation.astro
+│   │   │   └── theme-control.astro
 │   │   └── sections/
 │   │       ├── about.astro
 │   │       ├── client-carousel.astro
@@ -64,7 +66,8 @@ bq-rincon/
 │   ├── data/
 │   │   ├── business-contacts.ts
 │   │   ├── field-photos.ts
-│   │   └── field-videos.ts
+│   │   ├── field-videos.ts
+│   │   └── site-themes.ts
 │   ├── layouts/
 │   │   ├── base-layout.astro
 │   │   └── gallery-layout.astro
@@ -81,7 +84,8 @@ bq-rincon/
 │   │   ├── hero-background.ts
 │   │   ├── navigation-disclosure.controller.ts
 │   │   ├── reveal.observer.ts
-│   │   └── section-navigation.controller.ts
+│   │   ├── section-navigation.controller.ts
+│   │   └── theme-manager.ts
 │   └── styles/
 │       ├── global.css
 │       └── variables.css
@@ -126,7 +130,7 @@ The foundation is complete only when the project can be installed reproducibly w
 
 Every public page must provide an explicit title and description, a single clear primary heading, meaningful landmark structure and crawl directives appropriate to the target environment. Performance-sensitive assets should be optimised at build time, and unnecessary client JavaScript must not be shipped.
 
-Release candidates are measured against the static preview with Lighthouse's mobile profile. The target floors are 90 for performance and 100 for accessibility and best practices, with no cumulative layout shift and no material main-thread blocking introduced by client behaviour. The initial release baseline records 99 for performance, 100 for accessibility and 100 for best practices, with zero total blocking time and zero cumulative layout shift. Timing values remain diagnostic because workstation and browser conditions can vary.
+Release candidates are measured against the static preview with Lighthouse's mobile profile in both light and dark appearances. The target floors are 90 for performance and 100 for accessibility and best practices, with no cumulative layout shift and no material main-thread blocking introduced by client behaviour. The initial release baseline records 99 for performance, 100 for accessibility and 100 for best practices, with zero total blocking time and zero cumulative layout shift. Timing values remain diagnostic because workstation and browser conditions can vary.
 
 Generated-HTML release checks must also confirm one primary heading, explicit alternative text semantics for every image, resolvable same-page fragments and the presence of every locally referenced asset. Client marks remain decorative because their carousel slides already provide accessible organisation names; the duplicated visual carousel sequence remains hidden from the accessibility tree.
 
@@ -144,7 +148,7 @@ Discord notifications cover configured push, branch lifecycle, pull request and 
 
 ## Content boundaries
 
-Business claims, prices, availability, coverage, contact details, testimonials and client logos must not be invented. They require approved source material. Calls to action may link to an external contact channel or quotation service, but adding form processing, persistent storage or third-party tracking changes the current privacy and architecture boundary and requires a separate decision.
+Business claims, prices, availability, coverage, contact details, testimonials and client logos must not be invented. They require approved source material. Calls to action may link to an external contact channel or quotation service. The [appearance preference](home-page.md#site-appearance) is stored only in the browser for this site and is not sent to a server. Adding form processing, further persistent storage or third-party tracking changes the current privacy and architecture boundary and requires a separate decision.
 
 The following websites are product and presentation references, not dependencies or sources whose content may be copied:
 

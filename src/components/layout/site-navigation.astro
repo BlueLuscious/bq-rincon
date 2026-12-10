@@ -91,7 +91,7 @@ const homePath = Astro.url.pathname === '/' ? '' : '/';
 
   a:hover,
   a[aria-current='location'] {
-    color: var(--colour-brand-teal);
+    color: var(--colour-link);
     text-decoration-color: currentcolor;
   }
 
@@ -101,7 +101,14 @@ const homePath = Astro.url.pathname === '/' ? '' : '/';
   }
 
   a:active {
-    color: var(--colour-brand-orange-dark);
+    color: var(--colour-link-active);
+  }
+
+  @media (width < 64rem) and (scripting: enabled) {
+    .site-navigation:not([data-navigation-ready]) .navigation-panel {
+      max-block-size: var(--site-header-content-height);
+      overflow: auto;
+    }
   }
 
   @media (width < 64rem) {

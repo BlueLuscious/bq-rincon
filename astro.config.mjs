@@ -2,6 +2,7 @@ import { defineConfig, envField } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import process from 'node:process';
 import { CONTENT_SECURITY_POLICY_DIRECTIVES } from './config/security-policy.config.mjs';
+import { themeBootstrapIntegration } from './config/theme-bootstrap.integration.mjs';
 
 /**
  * @description Provides the canonical site origin only when the deployment owns an explicit public URL.
@@ -20,7 +21,10 @@ const siteIsIndexable =
 const astroConfig = defineConfig({
   output: 'static',
   site: siteUrl,
-  integrations: siteUrl && siteIsIndexable ? [sitemap()] : [],
+  integrations: [
+    themeBootstrapIntegration(),
+    ...(siteUrl && siteIsIndexable ? [sitemap()] : []),
+  ],
   markdown: {
     syntaxHighlight: false,
   },

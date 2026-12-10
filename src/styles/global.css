@@ -7,7 +7,6 @@
 }
 
 html {
-  color-scheme: light;
   scroll-behavior: smooth;
 }
 
@@ -45,7 +44,7 @@ a {
 }
 
 a {
-  color: var(--colour-brand-teal);
+  color: var(--colour-link);
   text-decoration-thickness: 0.08em;
   text-underline-offset: 0.16em;
 }
