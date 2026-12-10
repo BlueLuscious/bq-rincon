@@ -7,9 +7,11 @@
 }
 
 html {
-  min-width: 20rem;
-  color-scheme: light;
   scroll-behavior: smooth;
+}
+
+html:has(#field-gallery-viewer[open]) {
+  overflow: hidden;
 }
 
 body {
@@ -42,7 +44,7 @@ a {
 }
 
 a {
-  color: var(--colour-brand-teal);
+  color: var(--colour-link);
   text-decoration-thickness: 0.08em;
   text-underline-offset: 0.16em;
 }

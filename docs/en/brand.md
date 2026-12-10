@@ -22,9 +22,13 @@ The primary mark uses teal and grey. A secondary teal-and-orange variant is avai
 | B2C           | Sanitation | `#24a191` | Cleaning, sanitisation and replenishment identifiers  |
 | B2C           | Purple     | `#835ca3` | Personalised planning and special-project identifiers |
 
-White on brand teal and dark text on orange meet WCAG AA contrast for normal text. Orange or brand grey must not carry white text. A saturated teal-to-sanitation gradient is decorative because no single text colour meets normal-text AA over its complete range; text-bearing sanitation surfaces use pale mixes with dark text. Brand colours used decoratively still need a separate visible focus treatment when attached to an interactive control.
+White on brand teal and dark text on orange meet WCAG AA contrast for normal text. Orange or brand grey must not carry white text. A saturated teal-to-sanitation gradient is decorative because no single text colour meets normal-text AA over its complete range. Text-bearing sanitation surfaces use muted mixes and the foreground appropriate to the current appearance. Brand colours used decoratively still need a separate visible focus treatment when attached to an interactive control.
 
 The B2C colours identify service families, primarily within the service catalogue and related detail treatments. Brand teal remains the unifying colour across every family. Identifiers should appear as restrained accents, badges, icon surfaces, borders or pale gradients rather than full saturated content surfaces. Red must not represent general safety when no warning or corrective condition exists, and yellow must not replace the main orange action accent.
+
+## Appearance modes
+
+Light and dark appearances use semantic tokens for page surfaces, text, links, borders and focus. The dark appearance pairs muted blue-green surfaces with light text and brighter teal links. The base brand colours, white and inverse logo plates, orange action text contrast and Hero tint do not change with the page appearance. The header uses the original transparent mark in both appearances.
 
 ## Typography
 

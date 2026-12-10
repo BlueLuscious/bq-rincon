@@ -206,13 +206,29 @@ const sequences = [false, true] as const;
     user-select: none;
   }
 
+  .carousel-viewport:not(.carousel-viewport-scrollable) {
+    --carousel-edge-fade: clamp(var(--space-3), 3.5vw, var(--space-7));
+
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      rgb(0 0 0 / 16%) calc(var(--carousel-edge-fade) * 0.25),
+      rgb(0 0 0 / 84%) calc(var(--carousel-edge-fade) * 0.75),
+      #000 var(--carousel-edge-fade),
+      #000 calc(100% - var(--carousel-edge-fade)),
+      rgb(0 0 0 / 84%) calc(100% - var(--carousel-edge-fade) * 0.75),
+      rgb(0 0 0 / 16%) calc(100% - var(--carousel-edge-fade) * 0.25),
+      transparent
+    );
+  }
+
   .carousel-viewport[data-carousel-dragging] {
     cursor: grabbing;
   }
 
   .carousel-viewport-scrollable {
     overflow-x: auto;
-    scrollbar-color: var(--colour-brand-teal) var(--colour-background);
+    scrollbar-color: var(--colour-link) var(--colour-background);
     scrollbar-width: thin;
   }
 
@@ -244,7 +260,7 @@ const sequences = [false, true] as const;
   }
 
   .client-slide-logo {
-    background: var(--colour-surface);
+    background: var(--colour-logo-surface);
   }
 
   .client-slide-compact {

@@ -21,7 +21,7 @@ No analytics dependency, environment variable, consent interface or event instru
 
 ## Deployment context
 
-Render provides the tracked, non-indexable client preview from `feature/deploy`. It remains a client-review environment. Railway uses `staging` for non-indexable validation and `master` for the public static delivery. Neither target changes the static delivery model or authorises a server adapter, on-demand rendering or an application backend.
+Render provides the tracked, non-indexable client preview from `feature/deploy`. The [deployment contract](deployment.md#environment-boundaries) defines the separate Railway validation and production environments.
 
 The owned production origin is `https://bqrincon.com`. DonWeb remains the registrar and authoritative DNS provider, while Railway owns public HTTPS delivery. The root hostname is canonical and `www.bqrincon.com` is a redirect-only alias.
 

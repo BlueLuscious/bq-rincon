@@ -2,6 +2,7 @@
 import brandMark from '../../assets/brand/bq-mark-primary.svg';
 import Container from '../common/container.astro';
 import SiteNavigation from './site-navigation.astro';
+import ThemeControl from './theme-control.astro';
 ---
 
 <header class="site-header">
@@ -21,7 +22,10 @@ import SiteNavigation from './site-navigation.astro';
         </span>
       </a>
 
-      <SiteNavigation />
+      <div class="site-header-tools">
+        <ThemeControl />
+        <SiteNavigation />
+      </div>
     </div>
   </Container>
 </header>
@@ -33,25 +37,33 @@ import SiteNavigation from './site-navigation.astro';
     inset-block-start: 0;
     min-height: var(--site-header-height);
     padding-block: var(--space-3);
-    background: rgb(255 255 255 / 94%);
+    background: var(--colour-header-surface);
     border-block-end: 0.0625rem solid var(--colour-border);
     box-shadow: 0 0.5rem 1.5rem rgb(1 61 67 / 7%);
     backdrop-filter: blur(0.75rem);
   }
 
   .site-header-content,
+  .site-header-tools,
   .brand {
     display: flex;
     align-items: center;
   }
 
   .site-header-content {
+    --site-header-content-height: calc(
+      var(--site-header-height) - (2 * var(--space-3)) - 0.0625rem
+    );
+
     position: relative;
     justify-content: space-between;
     gap: var(--space-4) var(--space-6);
-    min-height: calc(
-      var(--site-header-height) - (2 * var(--space-3)) - 0.0625rem
-    );
+    min-height: var(--site-header-content-height);
+  }
+
+  .site-header-tools {
+    gap: var(--space-2);
+    justify-content: flex-end;
   }
 
   .brand {
@@ -74,7 +86,7 @@ import SiteNavigation from './site-navigation.astro';
   }
 
   .brand-name strong {
-    color: var(--colour-brand-teal);
+    color: var(--colour-link);
     font-size: 1.125rem;
     letter-spacing: 0.08em;
   }
@@ -82,6 +94,13 @@ import SiteNavigation from './site-navigation.astro';
   @media (width < 30rem) {
     .brand-name span {
       display: none;
+    }
+  }
+
+  @media (width >= 64rem) {
+    .site-header-tools {
+      flex-direction: row-reverse;
+      gap: var(--space-5);
     }
   }
 </style>

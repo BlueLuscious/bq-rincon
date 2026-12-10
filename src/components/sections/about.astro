@@ -52,7 +52,7 @@ import Section from '../common/section.astro';
         format="webp"
         quality={82}
         widths={[480, 720]}
-        sizes="(min-width: 56rem) 46vw, 100vw"
+        sizes="(min-width: 56rem) min(46vw, 32rem), (min-width: 36rem) 32rem, 92vw"
         layout="constrained"
         loading="lazy"
       />
@@ -71,6 +71,8 @@ import Section from '../common/section.astro';
     --about-visual-offset: var(--space-5);
 
     position: relative;
+    width: min(100%, 32rem);
+    justify-self: center;
     padding-block-end: var(--about-visual-offset);
     padding-inline-end: var(--about-visual-offset);
   }
@@ -88,6 +90,7 @@ import Section from '../common/section.astro';
     position: relative;
     z-index: 1;
     width: 100%;
+    height: auto;
     max-height: 40rem;
     aspect-ratio: 4 / 5;
     object-fit: cover;

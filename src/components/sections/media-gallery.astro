@@ -1,0 +1,454 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { ChevronLeft, ChevronRight, Play, X } from '@lucide/astro';
+import { FIELD_PHOTOS } from '../../data/field-photos';
+import { FIELD_VIDEOS } from '../../data/field-videos';
+import IconButton from '../common/icon-button.astro';
+
+/** @description Selects the media collection rendered in the shared gallery. */
+interface Props {
+  /** @description Selects the video collection instead of the photographs. */
+  isVideoView: boolean;
+}
+
+/** @description Controls the collection and viewer media rendered for this route. */
+const { isVideoView } = Astro.props;
+
+/**
+ * @description Prepares a video card and its separate viewer poster without loading the clip.
+ * @param video Approved clip and its gallery metadata.
+ * @returns Card metadata with the original clip path and the optimised viewer poster path.
+ */
+async function prepareVideoItem(
+  video: (typeof FIELD_VIDEOS)[keyof typeof FIELD_VIDEOS],
+) {
+  return {
+    thumbnail: video.poster,
+    title: video.title,
+    alt: '',
+    description: video.description,
+    href: video.src,
+    viewerSrc: video.src,
+    viewerSrcset: undefined,
+    viewerPoster: (
+      await getImage({ src: video.poster, format: 'webp', quality: 80 })
+    ).src,
+  };
+}
+
+/**
+ * @description Prepares a photograph card, keeping the original image as a fallback link.
+ * @param photo Approved photograph and its canonical gallery metadata.
+ * @returns Card metadata with responsive, uncropped viewer sources.
+ */
+async function preparePhotoItem(
+  photo: (typeof FIELD_PHOTOS)[keyof typeof FIELD_PHOTOS],
+) {
+  /** @description Sets the maximum viewer image width without enlarging the original. */
+  const width = Math.min(photo.image.width, 1280);
+
+  /** @description Resolves the uncropped viewer image and its available responsive variants. */
+  const preview = await getImage({
+    src: photo.image,
+    width,
+    widths: [480, 768, 960, width].filter(
+      /**
+       * @description Excludes responsive widths larger than the viewer maximum.
+       * @param candidate Candidate variant width in pixels.
+       * @returns Whether the candidate is within the maximum.
+       */
+      (candidate) => candidate <= width,
+    ),
+    format: 'webp',
+    quality: 84,
+  });
+
+  return {
+    thumbnail: photo.image,
+    title: photo.title,
+    alt: photo.alt,
+    description: undefined,
+    href: photo.image.src,
+    viewerSrc: preview.src,
+    viewerSrcset: preview.srcSet.attribute,
+    viewerPoster: undefined,
+  };
+}
+
+/**
+ * @description Supplies square thumbnails and full media sources requested only when their item is opened.
+ */
+const items = await Promise.all(
+  isVideoView
+    ? Object.values(FIELD_VIDEOS).map(prepareVideoItem)
+    : Object.values(FIELD_PHOTOS).map(preparePhotoItem),
+);
+
+/** @description Provides the Spanish singular media name used by the viewer controls. */
+const mediaName = isVideoView ? 'Video' : 'Foto';
+
+/** @description Provides the responsive slot width used to select lightweight thumbnails. */
+const thumbnailSizes =
+  '(min-width: 48rem) min(25vw, 18rem), (min-width: 22rem) 50vw, 92vw';
+---
+
+<div data-gallery-media>
+  <div class="media-grid">
+    {
+      items.map(
+        /**
+         * @description Renders one gallery card with its native link and viewer metadata.
+         * @param item Resolved thumbnail, caption and full media sources.
+         * @param index Zero-based position used to prioritise the first thumbnail.
+         * @returns Figure containing the thumbnail link and its caption.
+         */
+        (
+          {
+            thumbnail,
+            title,
+            alt,
+            description,
+            href,
+            viewerSrc,
+            viewerSrcset,
+            viewerPoster,
+          },
+          index,
+        ) => (
+          <figure class="media-card">
+            <a
+              class:list={[
+                'media-trigger',
+                { 'media-trigger-video': isVideoView },
+              ]}
+              href={href}
+              aria-label={`${isVideoView ? 'Ver video' : 'Ver foto completa'}: ${title}`}
+              data-gallery-trigger
+              data-gallery-src={viewerSrc}
+              data-gallery-srcset={viewerSrcset}
+              data-gallery-poster={viewerPoster}
+              data-gallery-width={thumbnail.width}
+              data-gallery-height={thumbnail.height}
+              data-gallery-title={title}
+            >
+              <Image
+                class="media-thumbnail"
+                src={thumbnail}
+                alt={alt}
+                width={288}
+                height={288}
+                widths={[180, 288, 384, 576]}
+                sizes={thumbnailSizes}
+                fit="cover"
+                layout="constrained"
+                format="webp"
+                quality={78}
+                loading={index === 0 ? 'eager' : 'lazy'}
+              />
+              {isVideoView && (
+                <span class="media-play" aria-hidden="true">
+                  <Play size={24} fill="currentColor" />
+                </span>
+              )}
+            </a>
+            <figcaption>
+              {title}
+              {description && (
+                <span class="media-description">{description}</span>
+              )}
+            </figcaption>
+          </figure>
+        ),
+      )
+    }
+  </div>
+
+  <dialog
+    id="field-gallery-viewer"
+    class="gallery-viewer"
+    data-gallery-viewer
+    aria-label={isVideoView
+      ? 'Galería de videos en campo'
+      : 'Galería de fotos en campo'}
+  >
+    <div class="gallery-viewer-header">
+      <p class="gallery-position" data-gallery-position></p>
+      <IconButton id="field-gallery-close" label="Cerrar galería">
+        <X size={22} aria-hidden="true" />
+      </IconButton>
+    </div>
+
+    <div
+      class:list={[
+        'gallery-viewer-stage',
+        { 'gallery-viewer-stage-photos': !isVideoView },
+      ]}
+      data-gallery-stage
+    >
+      {
+        isVideoView ? (
+          <video
+            class="gallery-viewer-media"
+            data-gallery-video
+            controls
+            playsinline
+            preload="none"
+            aria-labelledby="field-gallery-caption"
+            hidden
+          />
+        ) : (
+          <img
+            class="gallery-viewer-media"
+            data-gallery-image
+            alt=""
+            decoding="async"
+            hidden
+          />
+        )
+      }
+      <p class="gallery-status" data-gallery-status role="status" hidden></p>
+    </div>
+
+    <div class="gallery-viewer-footer">
+      <IconButton id="field-gallery-previous" label={`${mediaName} anterior`}>
+        <ChevronLeft size={24} aria-hidden="true" />
+      </IconButton>
+      <p
+        id="field-gallery-caption"
+        class="gallery-caption"
+        data-gallery-caption
+        aria-live="polite"
+        aria-atomic="true"
+      >
+      </p>
+      <IconButton id="field-gallery-next" label={`${mediaName} siguiente`}>
+        <ChevronRight size={24} aria-hidden="true" />
+      </IconButton>
+    </div>
+  </dialog>
+</div>
+
+<script>
+  import { initialiseGalleryViewer } from '../../scripts/gallery-viewer.controller';
+
+  initialiseGalleryViewer();
+</script>
+
+<style>
+  .media-grid {
+    display: grid;
+    gap: var(--space-4);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .media-card {
+    margin: 0;
+    overflow: hidden;
+    background: var(--colour-surface);
+    border: 0.0625rem solid var(--colour-border);
+    border-radius: var(--radius-large);
+    box-shadow: 0 0.5rem 1.25rem
+      color-mix(in srgb, var(--colour-shadow) 7%, transparent);
+  }
+
+  .media-trigger {
+    position: relative;
+    display: block;
+  }
+
+  .media-trigger:not(.media-trigger-video)[aria-haspopup='dialog'] {
+    cursor: zoom-in;
+  }
+
+  .media-trigger:focus-visible {
+    outline-offset: calc(-1 * var(--space-1));
+  }
+
+  .media-thumbnail {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
+  .media-play {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    width: 3rem;
+    height: 3rem;
+    margin: auto;
+    pointer-events: none;
+    color: var(--colour-on-brand);
+    background: color-mix(
+      in srgb,
+      var(--colour-media-surface) 85%,
+      transparent
+    );
+    border: 0.0625rem solid
+      color-mix(in srgb, var(--colour-on-brand) 75%, transparent);
+    border-radius: 50%;
+    place-items: center;
+  }
+
+  figcaption {
+    padding: var(--space-3) var(--space-4) var(--space-4);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .media-description {
+    display: block;
+    margin-block-start: var(--space-1);
+    color: var(--colour-muted);
+    font-weight: var(--font-weight-regular);
+  }
+
+  .gallery-viewer {
+    --gallery-viewer-inset: clamp(var(--space-2), 2vw, var(--space-6));
+    --colour-focus: var(--colour-brand-orange-light);
+
+    width: min(100% - (2 * var(--gallery-viewer-inset)), 80rem);
+    max-width: none;
+    height: calc(100% - (2 * var(--gallery-viewer-inset)));
+    height: calc(100dvh - (2 * var(--gallery-viewer-inset)));
+    max-height: none;
+    padding: 0;
+    margin: auto;
+    overflow: hidden;
+    color: var(--colour-on-brand);
+    background: var(--colour-media-surface);
+    border: 0;
+    border-radius: var(--radius-large);
+  }
+
+  .gallery-viewer[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+
+  .gallery-viewer::backdrop {
+    --gallery-viewer-backdrop-light: color-mix(
+      in srgb,
+      var(--colour-media-surface) 88%,
+      transparent
+    );
+
+    background-color: var(--gallery-viewer-backdrop-light);
+  }
+
+  @supports (color: light-dark(white, black)) {
+    .gallery-viewer {
+      box-shadow: 0 0 0 0.0625rem
+        light-dark(
+          transparent,
+          color-mix(in srgb, var(--colour-border) 48%, transparent)
+        );
+    }
+
+    .gallery-viewer::backdrop {
+      background-color: light-dark(
+        var(--gallery-viewer-backdrop-light),
+        rgb(0 0 0 / 82%)
+      );
+    }
+  }
+
+  .gallery-viewer-header,
+  .gallery-viewer-footer {
+    gap: var(--space-3);
+    align-items: center;
+    padding: var(--space-3);
+  }
+
+  .gallery-viewer-header {
+    display: flex;
+    justify-content: space-between;
+    padding-block-start: max(var(--space-3), env(safe-area-inset-top));
+    border-block-end: 0.0625rem solid
+      color-mix(in srgb, var(--colour-border) 24%, transparent);
+  }
+
+  .gallery-viewer-footer {
+    display: grid;
+    padding-block-end: max(var(--space-3), env(safe-area-inset-bottom));
+    text-align: center;
+    background: var(--colour-brand-teal);
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .gallery-position,
+  .gallery-caption,
+  .gallery-status {
+    margin: 0;
+  }
+
+  .gallery-position,
+  .gallery-status {
+    color: var(--colour-on-dark-muted);
+    font-size: 0.9375rem;
+  }
+
+  .gallery-caption {
+    font-weight: var(--font-weight-medium);
+  }
+
+  .gallery-viewer-stage {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .gallery-viewer-stage-photos {
+    touch-action: pan-y pinch-zoom;
+  }
+
+  .gallery-viewer-media,
+  .gallery-status {
+    position: absolute;
+    inset: 0;
+  }
+
+  .gallery-viewer-media {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  video.gallery-viewer-media {
+    min-width: min(100%, 18rem);
+    max-width: 100%;
+    width: auto;
+    margin-inline: auto;
+  }
+
+  .gallery-status:not([hidden]) {
+    display: grid;
+    padding-inline: var(--space-3);
+    text-align: center;
+    place-items: center;
+  }
+
+  .gallery-viewer-media[hidden] {
+    display: none;
+  }
+
+  @media (width >= 22rem) {
+    .media-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (width < 40rem) {
+    figcaption {
+      padding: var(--space-2) var(--space-3) var(--space-3);
+      font-size: 0.875rem;
+    }
+  }
+
+  @media (width >= 48rem) {
+    .media-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>
