@@ -36,14 +36,15 @@ class BackToTopObserver {
     this.#setVisible(
       this.#boundary.getBoundingClientRect().bottom <= this.#headerOffset,
     );
-    this.#action.dataset.backToTopReady = '';
 
+    /** @description Observes the boundary below the sticky header. */
     const observer = new IntersectionObserver(this.#handleIntersection, {
       rootMargin: `-${this.#headerOffset}px 0px 0px 0px`,
       threshold: 0,
     });
 
     observer.observe(this.#boundary);
+    this.#action.dataset.backToTopReady = '';
   }
 
   /**
@@ -54,9 +55,8 @@ class BackToTopObserver {
   readonly #handleIntersection = (
     entries: readonly IntersectionObserverEntry[],
   ): void => {
-    const boundaryEntry = entries.find(
-      (entry) => entry.target === this.#boundary,
-    );
+    /** @description Uses the latest observation of the controller's only target. */
+    const boundaryEntry = entries.at(-1);
 
     if (boundaryEntry) {
       this.#setVisible(
@@ -86,21 +86,36 @@ class BackToTopObserver {
  * @returns Nothing.
  */
 export function initialiseBackToTopObserver(): void {
+  /** @description Identifies the floating return action to enhance. */
   const action = document.querySelector<HTMLElement>('[data-back-to-top]');
+  /** @description Supplies the threshold after which the return action is shown. */
   const boundary = document.querySelector<HTMLElement>(
     '[data-back-to-top-boundary]',
   );
 
-  if (!action || !boundary || action.dataset.backToTopOwned !== undefined) {
+  if (
+    !action ||
+    !boundary ||
+    typeof IntersectionObserver !== 'function' ||
+    action.dataset.backToTopReady !== undefined
+  ) {
     return;
   }
 
+  /** @description Measures the fixed top area excluded from observation. */
   const header = document.querySelector<HTMLElement>('.site-header');
+  /** @description Preserves a native return link when the floating action cannot initialise. */
+  const fallback = document.querySelector<HTMLElement>(
+    '[data-back-to-top-fallback]',
+  );
 
-  action.dataset.backToTopOwned = '';
   new BackToTopObserver(
     action,
     boundary,
     header?.offsetHeight ?? 0,
   ).initialise();
+
+  if (fallback) {
+    fallback.hidden = true;
+  }
 }

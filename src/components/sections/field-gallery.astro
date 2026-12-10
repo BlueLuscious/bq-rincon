@@ -1,34 +1,27 @@
 ---
 import { Image } from 'astro:assets';
 import { ArrowUpRight } from '@lucide/astro';
-import ruralSiteImage from '../../assets/images/portable-toilet-rural-site.jpeg';
-import sportsSiteImage from '../../assets/images/portable-toilets-sports-site.jpeg';
-import urbanSiteImage from '../../assets/images/portable-toilets-urban-site.jpeg';
-import urbanServiceSiteImage from '../../assets/images/portable-toilet-urban-service-site.jpeg';
+import { FIELD_PHOTOS } from '../../data/field-photos';
 import Section from '../common/section.astro';
 
 /**
- * @description Defines the approved field photographs and the context each contributes.
+ * @description Selects the home page photographs and assigns their mosaic positions.
  */
 const galleryItems = [
   {
-    image: ruralSiteImage,
-    alt: 'Baño químico instalado en un proyecto rural',
+    photo: FIELD_PHOTOS.ruralSite,
     layout: 'portrait-rural',
   },
   {
-    image: sportsSiteImage,
-    alt: 'Cuatro baños químicos instalados junto a un campo deportivo',
+    photo: FIELD_PHOTOS.sportsSite,
     layout: 'landscape-sports',
   },
   {
-    image: urbanServiceSiteImage,
-    alt: 'Baño químico instalado durante un servicio en un entorno urbano',
+    photo: FIELD_PHOTOS.urbanServiceSite,
     layout: 'landscape-service',
   },
   {
-    image: urbanSiteImage,
-    alt: 'Dos baños químicos instalados en un entorno urbano',
+    photo: FIELD_PHOTOS.urbanSite,
     layout: 'portrait-urban',
   },
 ] as const;
@@ -50,21 +43,28 @@ const galleryItems = [
 
   <div class="gallery-grid">
     {
-      galleryItems.map(({ image, alt, layout }) => (
-        <figure class:list={['gallery-item', `gallery-item-${layout}`]}>
-          <Image
-            class="gallery-image"
-            src={image}
-            alt={alt}
-            format="webp"
-            quality={80}
-            widths={[360, 560, 720]}
-            sizes="(min-width: 64rem) 23rem, (min-width: 22rem) 47vw, 92vw"
-            layout="constrained"
-            loading="lazy"
-          />
-        </figure>
-      ))
+      galleryItems.map(
+        /**
+         * @description Renders a selected photograph in its assigned mosaic position.
+         * @param item Photograph and layout assigned to this position.
+         * @returns Figure with a responsive image and its canonical alternative text.
+         */
+        ({ photo, layout }) => (
+          <figure class:list={['gallery-item', `gallery-item-${layout}`]}>
+            <Image
+              class="gallery-image"
+              src={photo.image}
+              alt={photo.alt}
+              format="webp"
+              quality={80}
+              widths={[360, 560, 720]}
+              sizes="(min-width: 64rem) 23rem, (min-width: 22rem) 47vw, 92vw"
+              layout="constrained"
+              loading="lazy"
+            />
+          </figure>
+        ),
+      )
     }
   </div>
 </Section>
@@ -120,7 +120,8 @@ const galleryItems = [
     overflow: hidden;
     background: var(--colour-border);
     border-radius: var(--radius-large);
-    box-shadow: 0 0.75rem 1.75rem rgb(1 61 67 / 9%);
+    box-shadow: 0 0.75rem 1.75rem
+      color-mix(in srgb, var(--colour-shadow) 9%, transparent);
   }
 
   .gallery-image {

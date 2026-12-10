@@ -36,15 +36,22 @@ const backdropClips = [
       fetchpriority="high"
     />
     {
-      backdropClips.map(({ src }) => (
-        <video
-          class="hero-video"
-          data-hero-video={src}
-          muted
-          playsinline
-          preload="none"
-        />
-      ))
+      backdropClips.map(
+        /**
+         * @description Renders one decorative video without requesting its source before playback is permitted.
+         * @param clip The backdrop clip to render.
+         * @returns The muted, inline video element.
+         */
+        (clip) => (
+          <video
+            class="hero-video"
+            data-hero-video={clip.src}
+            muted
+            playsinline
+            preload="none"
+          />
+        ),
+      )
     }
   </div>
 
@@ -163,7 +170,11 @@ const backdropClips = [
   }
 
   .hero-media::after {
-    --hero-media-end-tint: rgb(1 61 67 / 69%);
+    --hero-media-end-tint: color-mix(
+      in srgb,
+      var(--colour-shadow) 69%,
+      transparent
+    );
 
     z-index: 2;
     background: linear-gradient(
@@ -286,13 +297,13 @@ const backdropClips = [
       background: linear-gradient(
         90deg,
         var(--colour-shadow),
-        rgb(1 61 67 / 99%) 7%,
-        rgb(1 61 67 / 98%) 16%,
-        rgb(1 61 67 / 95%) 25%,
-        rgb(1 61 67 / 88%) 42%,
-        rgb(1 61 67 / 79%) 60%,
-        rgb(1 61 67 / 73%) 80%,
-        rgb(1 61 67 / 70%) 93%,
+        color-mix(in srgb, var(--colour-shadow) 99%, transparent) 7%,
+        color-mix(in srgb, var(--colour-shadow) 98%, transparent) 16%,
+        color-mix(in srgb, var(--colour-shadow) 95%, transparent) 25%,
+        color-mix(in srgb, var(--colour-shadow) 88%, transparent) 42%,
+        color-mix(in srgb, var(--colour-shadow) 79%, transparent) 60%,
+        color-mix(in srgb, var(--colour-shadow) 73%, transparent) 80%,
+        color-mix(in srgb, var(--colour-shadow) 70%, transparent) 93%,
         var(--hero-media-end-tint)
       );
     }

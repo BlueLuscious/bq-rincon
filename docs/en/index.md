@@ -18,16 +18,17 @@ Pages and components use Astro templates, semantic HTML and CSS. Browser-side Ja
 
 `pnpm` is the package manager. The repository records its selected version in `package.json` so local development and automation use the same toolchain. Astro and the supported Node.js range must likewise be declared in the project manifest rather than left as workstation assumptions.
 
-## Initial architecture
+## Project architecture
 
-The intended source tree is:
+The main source tree is:
 
 ```text
 bq-rincon/
 ├── config/
 │   └── security-policy.config.mjs
 ├── public/
-│   └── favicon.svg
+│   ├── favicon.svg
+│   └── videos/
 ├── scripts/
 │   ├── verify-deployment.mjs
 │   └── verify-security.mjs
@@ -56,17 +57,28 @@ bq-rincon/
 │   │       ├── clients.astro
 │   │       ├── field-gallery.astro
 │   │       ├── hero.astro
+│   │       ├── media-gallery.astro
 │   │       ├── safety.astro
 │   │       ├── services.astro
 │   │       └── workflow.astro
+│   ├── data/
+│   │   ├── business-contacts.ts
+│   │   ├── field-photos.ts
+│   │   └── field-videos.ts
 │   ├── layouts/
-│   │   └── base-layout.astro
+│   │   ├── base-layout.astro
+│   │   └── gallery-layout.astro
 │   ├── pages/
+│   │   ├── galeria/
+│   │   │   ├── index.astro
+│   │   │   └── videos.astro
 │   │   ├── index.astro
 │   │   └── robots.txt.ts
 │   ├── scripts/
 │   │   ├── back-to-top.observer.ts
 │   │   ├── client-carousel.controller.ts
+│   │   ├── gallery-viewer.controller.ts
+│   │   ├── hero-background.ts
 │   │   ├── navigation-disclosure.controller.ts
 │   │   ├── reveal.observer.ts
 │   │   └── section-navigation.controller.ts
@@ -82,7 +94,7 @@ bq-rincon/
 └── tsconfig.json
 ```
 
-This is the initial boundary, not a requirement to create empty abstractions. Files should be introduced with the content or behaviour they own.
+Files should be introduced with the content or behaviour they own; this tree is not a requirement to create empty abstractions.
 
 ### Pages and layout
 

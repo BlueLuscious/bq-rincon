@@ -52,6 +52,8 @@ Fotos and Videos are separate static views with their own metadata. The switch m
 
 The video view uses square WebP posters with a play icon, opening the selected clip in the same modal as the photographs. The player displays the full portrait frame, uses native controls and remains paused until the visitor starts it. A horizontal swipe on the video area changes clips, while gestures near the player controls are left to the browser. Only the selected silent, same-origin H.264 MP4 is assigned to the player; changing clips or closing the modal pauses and releases it. Without JavaScript, each thumbnail links directly to its clip.
 
+The home mosaic selects its four photographs from the gallery catalogue, which owns their image references and alternative text. One controller per gallery dialog owns the selected item, loaded media and focus return; no gallery state is shared across pages.
+
 ## Interaction boundary
 
 The header remains visible while the document scrolls. Its fragment destinations follow the page order, and each semantic section boundary uses a sticky-header offset for fragment alignment. Active-location calculation uses that same alignment line so the destination and current-section state share one authority.
@@ -60,7 +62,7 @@ On narrow viewports, the primary navigation is progressively enhanced into a com
 
 A frame-coalesced scroll controller evaluates ordered section boundaries for wheel, keyboard, touch and scrollbar-thumb movement. The corresponding primary-navigation link receives `aria-current="location"` and a visible underline in addition to its colour change. Same-page navigation applies the matching state immediately while smooth fragment scrolling proceeds.
 
-The return-to-top action is a native fragment link fixed to the lower-left safe area. It is available without JavaScript. With JavaScript enabled, the action starts hidden without a transition and is revealed after scrolling past the home hero or the gallery introduction. Only subsequent visibility changes are animated. The approved WhatsApp action remains visible in the lower-right safe area and uses the Simple Icons brand path without loading an external asset or browser runtime. The footer reserves enough lower space to keep both actions clear of its content.
+The return-to-top action is a native fragment link fixed to the lower-left safe area. It is available without JavaScript. With JavaScript enabled, the action starts hidden without a transition and is revealed after scrolling past the home hero or the gallery introduction. Only subsequent visibility changes are animated. A native footer link remains usable if the observer cannot initialise. The approved WhatsApp action remains visible in the lower-right safe area and uses the Simple Icons brand path without loading an external asset or browser runtime. The footer reserves enough lower space to keep both actions clear of its content.
 
 The footer contains business identity, legal attribution, both approved operating locations, telephone and WhatsApp numbers, email and Instagram. Each approved address links to its Google Maps search without embedding a third-party map or requiring an API credential. The legal row also includes a linked `Developed by Quinoto` credit using the supplied Quinoto artwork. The footer does not duplicate primary section navigation or claim that the listed locations define an exact service area.
 

@@ -15,45 +15,73 @@ interface Props {
 const { isVideoView } = Astro.props;
 
 /**
+ * @description Prepares a video card and its separate viewer poster without loading the clip.
+ * @param video Approved clip and its gallery metadata.
+ * @returns Card metadata with the original clip path and the optimised viewer poster path.
+ */
+async function prepareVideoItem(
+  video: (typeof FIELD_VIDEOS)[keyof typeof FIELD_VIDEOS],
+) {
+  return {
+    thumbnail: video.poster,
+    title: video.title,
+    alt: '',
+    description: video.description,
+    href: video.src,
+    viewerSrc: video.src,
+    viewerSrcset: undefined,
+    viewerPoster: (
+      await getImage({ src: video.poster, format: 'webp', quality: 80 })
+    ).src,
+  };
+}
+
+/**
+ * @description Prepares a photograph card, keeping the original image as a fallback link.
+ * @param photo Approved photograph and its canonical gallery metadata.
+ * @returns Card metadata with responsive, uncropped viewer sources.
+ */
+async function preparePhotoItem(
+  photo: (typeof FIELD_PHOTOS)[keyof typeof FIELD_PHOTOS],
+) {
+  /** @description Sets the maximum viewer image width without enlarging the original. */
+  const width = Math.min(photo.image.width, 1280);
+
+  /** @description Resolves the uncropped viewer image and its available responsive variants. */
+  const preview = await getImage({
+    src: photo.image,
+    width,
+    widths: [480, 768, 960, width].filter(
+      /**
+       * @description Excludes responsive widths larger than the viewer maximum.
+       * @param candidate Candidate variant width in pixels.
+       * @returns Whether the candidate is within the maximum.
+       */
+      (candidate) => candidate <= width,
+    ),
+    format: 'webp',
+    quality: 84,
+  });
+
+  return {
+    thumbnail: photo.image,
+    title: photo.title,
+    alt: photo.alt,
+    description: undefined,
+    href: photo.image.src,
+    viewerSrc: preview.src,
+    viewerSrcset: preview.srcSet.attribute,
+    viewerPoster: undefined,
+  };
+}
+
+/**
  * @description Supplies square thumbnails and full media sources requested only when their item is opened.
  */
 const items = await Promise.all(
   isVideoView
-    ? Object.values(FIELD_VIDEOS).map(async (video) => ({
-        thumbnail: video.poster,
-        title: video.title,
-        alt: '',
-        description: video.description,
-        href: video.src,
-        viewerSrc: video.src,
-        viewerSrcset: undefined,
-        viewerPoster: (
-          await getImage({ src: video.poster, format: 'webp', quality: 80 })
-        ).src,
-      }))
-    : FIELD_PHOTOS.map(async ({ image, title, alt }) => {
-        const width = Math.min(image.width, 1280);
-        const preview = await getImage({
-          src: image,
-          width,
-          widths: [480, 768, 960, width].filter(
-            (candidate) => candidate <= width,
-          ),
-          format: 'webp',
-          quality: 84,
-        });
-
-        return {
-          thumbnail: image,
-          title,
-          alt,
-          description: undefined,
-          href: image.src,
-          viewerSrc: preview.src,
-          viewerSrcset: preview.srcSet.attribute,
-          viewerPoster: undefined,
-        };
-      }),
+    ? Object.values(FIELD_VIDEOS).map(prepareVideoItem)
+    : Object.values(FIELD_PHOTOS).map(preparePhotoItem),
 );
 
 /** @description Provides the Spanish singular media name used by the viewer controls. */
@@ -68,6 +96,12 @@ const thumbnailSizes =
   <div class="media-grid">
     {
       items.map(
+        /**
+         * @description Renders one gallery card with its native link and viewer metadata.
+         * @param item Resolved thumbnail, caption and full media sources.
+         * @param index Zero-based position used to prioritise the first thumbnail.
+         * @returns Figure containing the thumbnail link and its caption.
+         */
         (
           {
             thumbnail,
@@ -213,7 +247,8 @@ const thumbnailSizes =
     background: var(--colour-surface);
     border: 0.0625rem solid var(--colour-border);
     border-radius: var(--radius-large);
-    box-shadow: 0 0.5rem 1.25rem rgb(1 61 67 / 7%);
+    box-shadow: 0 0.5rem 1.25rem
+      color-mix(in srgb, var(--colour-shadow) 7%, transparent);
   }
 
   .media-trigger {
@@ -245,8 +280,9 @@ const thumbnailSizes =
     margin: auto;
     pointer-events: none;
     color: var(--colour-on-brand);
-    background: rgb(11 27 29 / 85%);
-    border: 0.0625rem solid rgb(255 255 255 / 75%);
+    background: color-mix(in srgb, var(--colour-ink) 85%, transparent);
+    border: 0.0625rem solid
+      color-mix(in srgb, var(--colour-on-brand) 75%, transparent);
     border-radius: 50%;
     place-items: center;
   }
@@ -287,7 +323,7 @@ const thumbnailSizes =
   }
 
   .gallery-viewer::backdrop {
-    background: rgb(11 27 29 / 88%);
+    background: color-mix(in srgb, var(--colour-ink) 88%, transparent);
   }
 
   .gallery-viewer-header,
@@ -387,11 +423,5 @@ const thumbnailSizes =
     .media-grid {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
-  }
-</style>
-
-<style is:global>
-  html:has(#field-gallery-viewer[open]) {
-    overflow: hidden;
   }
 </style>
