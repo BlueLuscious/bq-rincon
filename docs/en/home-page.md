@@ -25,12 +25,12 @@ The shared document layout renders, in order:
 The home page owns one primary heading. Its content then proceeds through:
 
 1. a hero introducing solutions for construction, industrial and project-based work;
-2. a client section containing approved references to previous work, with supplied logos where authorised;
-3. a service section containing the six approved portable-sanitation categories followed by a distinct featured block for surveillance-cabin hire;
-4. a workflow section describing planning, preparation, scheduled service and final inspection;
-5. a safety section describing protective equipment, procedures and continuous training;
-6. an about section covering the family business, its history, its operating principles and location-dependent service in Vaca Muerta from the Rincón de los Sauces base;
-7. a compact selection of field photographs with a link to the complete gallery.
+2. a service section containing the six approved portable-sanitation categories followed by a distinct featured block for surveillance-cabin hire;
+3. a workflow section describing planning, preparation, scheduled service and final inspection;
+4. a safety section describing protective equipment, procedures and continuous training;
+5. an about section covering the family business, its history, its operating principles and location-dependent service in Vaca Muerta from the Rincón de los Sauces base;
+6. a compact selection of field photographs with a link to the complete gallery;
+7. a client section containing approved references to previous work, with supplied logos where authorised, directly before the footer.
 
 Heading levels follow that hierarchy. Section navigation uses same-page fragments so it remains functional without a client runtime.
 
@@ -52,19 +52,25 @@ Fotos and Videos are separate static views with their own metadata. The switch m
 
 The video view uses square WebP posters with a play icon, opening the selected clip in the same modal as the photographs. The player displays the full portrait frame, uses native controls and remains paused until the visitor starts it. A horizontal swipe on the video area changes clips, while gestures near the player controls are left to the browser. Only the selected silent, same-origin H.264 MP4 is assigned to the player; changing clips or closing the modal pauses and releases it. Without JavaScript, each thumbnail links directly to its clip.
 
-The home mosaic selects its four photographs from the gallery catalogue, which owns their image references and alternative text. One controller per gallery dialog owns the selected item, loaded media and focus return; no gallery state is shared across pages.
+The home mosaic selects its four photographs from the gallery catalogue, which owns their image references and alternative text. One controller per gallery dialog owns the selected item, loaded media and focus return; no gallery state is shared across pages. In the dark appearance, a neutral backdrop and a subtle outline distinguish the viewer from the page without changing the media surface.
 
 ## Interaction boundary
 
 The header remains visible while the document scrolls. Its fragment destinations follow the page order, and each semantic section boundary uses a sticky-header offset for fragment alignment. Active-location calculation uses that same alignment line so the destination and current-section state share one authority.
 
-On narrow viewports, the primary navigation is progressively enhanced into a compact disclosure controlled by a native button. The control exposes its state and relationship to assistive technology, supports Escape with focus restoration, and closes after a destination is selected or a pointer interaction begins outside the navigation boundary. Without browser-side JavaScript, the same navigation links remain visible and usable rather than becoming dependent on a hidden panel.
+On narrow viewports, the primary navigation is progressively enhanced into a compact disclosure controlled by a native button. While scripting is enabled but the control has not initialised, the links remain scrollable within the compact header so the page does not shift when the button appears. The control exposes its state and relationship to assistive technology, supports Escape with focus restoration, and closes after a destination is selected or a pointer interaction begins outside the navigation boundary. Without browser-side JavaScript, the same navigation links remain visible and usable in the normal document flow.
 
 A frame-coalesced scroll controller evaluates ordered section boundaries for wheel, keyboard, touch and scrollbar-thumb movement. The corresponding primary-navigation link receives `aria-current="location"` and a visible underline in addition to its colour change. Same-page navigation applies the matching state immediately while smooth fragment scrolling proceeds.
 
 The return-to-top action is a native fragment link fixed to the lower-left safe area. It is available without JavaScript. With JavaScript enabled, the action starts hidden without a transition and is revealed after scrolling past the home hero or the gallery introduction. Only subsequent visibility changes are animated. A native footer link remains usable if the observer cannot initialise. The approved WhatsApp action remains visible in the lower-right safe area and uses the Simple Icons brand path without loading an external asset or browser runtime. The footer reserves enough lower space to keep both actions clear of its content.
 
-The footer contains business identity, legal attribution, both approved operating locations, telephone and WhatsApp numbers, email and Instagram. Each approved address links to its Google Maps search without embedding a third-party map or requiring an API credential. The legal row also includes a linked `Developed by Quinoto` credit using the supplied Quinoto artwork. The footer does not duplicate primary section navigation or claim that the listed locations define an exact service area.
+The footer contains business identity, legal attribution, both approved operating locations, telephone and WhatsApp numbers, email and Instagram. The BQ logo links to the home hero from every page; on the home page it uses the existing top fragment without reloading the document. Each approved address links to its Google Maps search without embedding a third-party map or requiring an API credential. The legal row also includes a linked `Developed by Quinoto` credit using the supplied Quinoto artwork. The footer does not duplicate primary section navigation or claim that the listed locations define an exact service area.
+
+## Site appearance
+
+The shared header provides a sun and moon button on every page. It sits at the trailing edge after the full navigation, or beside the menu button when the navigation is compact. The site follows the system preference by default. An explicit choice is saved locally for this browser and origin; when storage is unavailable, the change applies to the current document only. The [brand system](brand.md#appearance-modes) defines which colours adapt and which stay fixed.
+
+One catalogue defines valid theme identifiers. A small, hash-authorised script in the document head applies a valid stored choice before the page is displayed. The theme manager then owns interaction and persistence for the current document. Without JavaScript the button is hidden and supported browsers still follow the system through CSS. Browsers without the required CSS colour support retain the light appearance.
 
 ## Motion
 

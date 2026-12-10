@@ -3,15 +3,15 @@ import { Menu, X } from '@lucide/astro';
 import IconButton from '../common/icon-button.astro';
 
 /**
- * @description Defines the stable destinations exposed by the primary site navigation.
+ * @description Defines the primary navigation destinations in home page section order.
  */
 const navigationItems = [
-  { href: '#clientes', label: 'Clientes' },
   { href: '#servicios', label: 'Servicios' },
   { href: '#como-trabajamos', label: 'Cómo trabajamos' },
   { href: '#seguridad', label: 'Seguridad' },
   { href: '#nosotros', label: 'Nosotros' },
   { href: '#experiencia', label: 'Experiencia' },
+  { href: '#clientes', label: 'Clientes' },
 ] as const;
 
 /**
@@ -91,7 +91,7 @@ const homePath = Astro.url.pathname === '/' ? '' : '/';
 
   a:hover,
   a[aria-current='location'] {
-    color: var(--colour-brand-teal);
+    color: var(--colour-link);
     text-decoration-color: currentcolor;
   }
 
@@ -101,7 +101,14 @@ const homePath = Astro.url.pathname === '/' ? '' : '/';
   }
 
   a:active {
-    color: var(--colour-brand-orange-dark);
+    color: var(--colour-link-active);
+  }
+
+  @media (width < 64rem) and (scripting: enabled) {
+    .site-navigation:not([data-navigation-ready]) .navigation-panel {
+      max-block-size: var(--site-header-content-height);
+      overflow: auto;
+    }
   }
 
   @media (width < 64rem) {

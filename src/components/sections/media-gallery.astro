@@ -280,7 +280,11 @@ const thumbnailSizes =
     margin: auto;
     pointer-events: none;
     color: var(--colour-on-brand);
-    background: color-mix(in srgb, var(--colour-ink) 85%, transparent);
+    background: color-mix(
+      in srgb,
+      var(--colour-media-surface) 85%,
+      transparent
+    );
     border: 0.0625rem solid
       color-mix(in srgb, var(--colour-on-brand) 75%, transparent);
     border-radius: 50%;
@@ -312,7 +316,7 @@ const thumbnailSizes =
     margin: auto;
     overflow: hidden;
     color: var(--colour-on-brand);
-    background: var(--colour-ink);
+    background: var(--colour-media-surface);
     border: 0;
     border-radius: var(--radius-large);
   }
@@ -323,7 +327,30 @@ const thumbnailSizes =
   }
 
   .gallery-viewer::backdrop {
-    background: color-mix(in srgb, var(--colour-ink) 88%, transparent);
+    --gallery-viewer-backdrop-light: color-mix(
+      in srgb,
+      var(--colour-media-surface) 88%,
+      transparent
+    );
+
+    background-color: var(--gallery-viewer-backdrop-light);
+  }
+
+  @supports (color: light-dark(white, black)) {
+    .gallery-viewer {
+      box-shadow: 0 0 0 0.0625rem
+        light-dark(
+          transparent,
+          color-mix(in srgb, var(--colour-border) 48%, transparent)
+        );
+    }
+
+    .gallery-viewer::backdrop {
+      background-color: light-dark(
+        var(--gallery-viewer-backdrop-light),
+        rgb(0 0 0 / 82%)
+      );
+    }
   }
 
   .gallery-viewer-header,
