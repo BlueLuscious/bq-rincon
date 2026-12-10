@@ -71,6 +71,7 @@ import { PRIMARY_WHATSAPP_CONTACT } from '../../data/business-contacts';
   }
 
   .whatsapp-action {
+    margin-inline-start: auto;
     color: var(--colour-on-brand);
     background: var(--colour-whatsapp);
     border: 0.0625rem solid
@@ -94,6 +95,17 @@ import { PRIMARY_WHATSAPP_CONTACT } from '../../data/business-contacts';
     pointer-events: none;
     opacity: 0;
     transform: translateY(var(--space-2));
+  }
+
+  /* Keep the action out of the first paint so initialisation cannot trigger a fade. */
+  .back-to-top:not([data-back-to-top-ready]) {
+    display: none;
+  }
+
+  @media (scripting: none) {
+    .back-to-top:not([data-back-to-top-ready]) {
+      display: grid;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

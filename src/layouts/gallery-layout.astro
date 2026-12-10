@@ -1,0 +1,162 @@
+---
+import { ArrowLeft, Camera, Film } from '@lucide/astro';
+import Container from '../components/common/container.astro';
+import MediaGallery from '../components/sections/media-gallery.astro';
+import BaseLayout from './base-layout.astro';
+
+/**
+ * @description Selects which gallery collection belongs to the current page.
+ */
+interface Props {
+  /** @description Identifies the gallery view rendered at this route. */
+  view: 'photos' | 'videos';
+}
+
+/** @description Provides the selected gallery view. */
+const { view } = Astro.props;
+
+/** @description Identifies the photo view for navigation, metadata and media rendering. */
+const isPhotoView = view === 'photos';
+
+/** @description Renders the current photo view as a label instead of a self-link. */
+const PhotoOption = isPhotoView ? 'span' : 'a';
+
+/** @description Renders the current video view as a label instead of a self-link. */
+const VideoOption = isPhotoView ? 'a' : 'span';
+
+/** @description Provides the document title for the selected media collection. */
+const title = isPhotoView
+  ? 'Fotos de instalaciones y equipos | BQ Baños Químicos'
+  : 'Videos de preparación y traslado | BQ Baños Químicos';
+
+/** @description Summarises the selected media collection for the page introduction and metadata. */
+const description = isPhotoView
+  ? 'Fotos de las instalaciones, las cabinas y los equipos con los que trabajamos.'
+  : 'Videos cortos de la preparación, el traslado y el servicio de las unidades en obra.';
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="gallery" aria-labelledby="media-gallery-heading">
+    <header class="gallery-header" data-back-to-top-boundary>
+      <Container>
+        <a
+          class="back-link"
+          href="/#experiencia"
+          aria-label="Volver a Experiencia"
+        >
+          <ArrowLeft size={18} aria-hidden="true" />
+          Volver
+        </a>
+        <h1 id="media-gallery-heading">Galería en campo</h1>
+        <p>{description}</p>
+        <nav
+          class="gallery-switch"
+          aria-label="Tipo de contenido de la galería"
+        >
+          <PhotoOption
+            class="gallery-switch-option"
+            href={isPhotoView ? undefined : '/galeria/'}
+            aria-current={isPhotoView ? 'page' : undefined}
+          >
+            <Camera size={18} aria-hidden="true" />
+            Fotos
+          </PhotoOption>
+          <VideoOption
+            class="gallery-switch-option"
+            href={isPhotoView ? '/galeria/videos/' : undefined}
+            aria-current={isPhotoView ? undefined : 'page'}
+          >
+            <Film size={18} aria-hidden="true" />
+            Videos
+          </VideoOption>
+        </nav>
+      </Container>
+    </header>
+
+    <Container>
+      <MediaGallery isVideoView={!isPhotoView} />
+    </Container>
+  </section>
+</BaseLayout>
+
+<style>
+  .gallery {
+    padding-block-end: var(--space-section);
+    background: var(--colour-surface-subtle);
+  }
+
+  .gallery-header {
+    padding-block: clamp(2.5rem, 5vw, 4.5rem) var(--space-6);
+    background: radial-gradient(
+      ellipse at 0 0,
+      rgb(2 112 122 / 12%),
+      transparent 75%
+    );
+  }
+
+  .back-link {
+    display: inline-flex;
+    min-height: 2.75rem;
+    gap: var(--space-2);
+    align-items: center;
+    padding-inline: var(--space-4);
+    margin-block-end: var(--space-3);
+    color: var(--colour-shadow);
+    font-weight: var(--font-weight-medium);
+    text-decoration: none;
+    background: var(--colour-surface);
+    border: 0.0625rem solid var(--colour-border);
+    border-radius: 999rem;
+    transition:
+      color var(--transition-duration) ease,
+      border-color var(--transition-duration) ease;
+  }
+
+  .back-link:hover {
+    color: var(--colour-brand-teal);
+    border-color: var(--colour-brand-teal);
+  }
+
+  h1 {
+    margin-block-end: var(--space-4);
+    font-size: var(--font-size-heading-1);
+  }
+
+  .gallery-header p {
+    max-width: 42ch;
+    margin-block-end: var(--space-5);
+    color: var(--colour-muted);
+    font-size: var(--font-size-lead);
+  }
+
+  .gallery-switch {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    padding: var(--space-1);
+    background: var(--colour-surface);
+    border: 0.0625rem solid var(--colour-border);
+    border-radius: var(--radius-medium);
+  }
+
+  .gallery-switch-option {
+    display: inline-flex;
+    min-height: 2.75rem;
+    gap: var(--space-2);
+    align-items: center;
+    padding-inline: var(--space-4);
+    color: var(--colour-ink);
+    border-radius: var(--radius-small);
+    font-weight: var(--font-weight-medium);
+    text-decoration: none;
+  }
+
+  a.gallery-switch-option:hover {
+    background: var(--colour-surface-subtle);
+  }
+
+  .gallery-switch-option[aria-current='page'] {
+    color: var(--colour-on-brand);
+    background: var(--colour-brand-teal);
+  }
+</style>

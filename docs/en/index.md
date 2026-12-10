@@ -86,7 +86,7 @@ This is the initial boundary, not a requirement to create empty abstractions. Fi
 
 ### Pages and layout
 
-`src/pages/` owns public routes. The initial route is the home page, while `robots.txt.ts` emits the environment-specific static crawl policy. `base-layout.astro` owns the shared document shell, including language, viewport, canonical metadata hooks and the site-wide header and footer.
+`src/pages/` owns the home page and the separate photo and video gallery routes. `robots.txt.ts` emits the environment-specific static crawl policy. `base-layout.astro` owns the shared document shell, including language, viewport, canonical metadata hooks and the site-wide header and footer.
 
 ### Components
 

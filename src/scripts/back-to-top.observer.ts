@@ -2,57 +2,67 @@
  * @description Controls the progressive visibility of the native return-to-top link.
  */
 class BackToTopObserver {
-  /** @description Return action whose visibility follows the hero boundary. */
+  /** @description Return action whose visibility follows the page boundary. */
   readonly #action: HTMLElement;
 
-  /** @description Hero boundary used to decide when a return action becomes useful. */
-  readonly #hero: HTMLElement;
+  /** @description Introductory region used to decide when a return action becomes useful. */
+  readonly #boundary: HTMLElement;
 
-  /** @description Sticky header height excluded from the visible hero region. */
+  /** @description Sticky header height excluded from the observer viewport. */
   readonly #headerOffset: number;
 
   /**
-   * @description Creates the visibility controller for one return action and hero boundary.
+   * @description Creates the visibility controller for one return action and page boundary.
    * @param action Return action being progressively enhanced.
-   * @param hero Hero boundary that controls visibility.
+   * @param boundary Introductory region that controls visibility.
    * @param headerOffset Sticky header height excluded from the observer viewport.
    */
-  constructor(action: HTMLElement, hero: HTMLElement, headerOffset: number) {
+  constructor(
+    action: HTMLElement,
+    boundary: HTMLElement,
+    headerOffset: number,
+  ) {
     this.#action = action;
-    this.#hero = hero;
+    this.#boundary = boundary;
     this.#headerOffset = headerOffset;
   }
 
   /**
-   * @description Establishes the initial state and observes subsequent hero visibility changes.
+   * @description Establishes the initial state and observes subsequent boundary visibility changes.
+   * @remarks Read the boundary and set visibility before enabling rendering, so initialisation cannot animate a state change.
    * @returns Nothing.
    */
   initialise(): void {
-    this.#action.dataset.backToTopReady = '';
     this.#setVisible(
-      this.#hero.getBoundingClientRect().bottom <= this.#headerOffset,
+      this.#boundary.getBoundingClientRect().bottom <= this.#headerOffset,
     );
+    this.#action.dataset.backToTopReady = '';
 
     const observer = new IntersectionObserver(this.#handleIntersection, {
       rootMargin: `-${this.#headerOffset}px 0px 0px 0px`,
       threshold: 0,
     });
 
-    observer.observe(this.#hero);
+    observer.observe(this.#boundary);
   }
 
   /**
-   * @description Updates the return action when the hero enters or leaves the usable viewport.
-   * @param entries Intersection changes reported for the hero boundary.
+   * @description Shows the return action only after the boundary passes above the usable viewport.
+   * @param entries Intersection changes reported for the page boundary.
    * @returns Nothing.
    */
   readonly #handleIntersection = (
     entries: readonly IntersectionObserverEntry[],
   ): void => {
-    const heroEntry = entries.find((entry) => entry.target === this.#hero);
+    const boundaryEntry = entries.find(
+      (entry) => entry.target === this.#boundary,
+    );
 
-    if (heroEntry) {
-      this.#setVisible(!heroEntry.isIntersecting);
+    if (boundaryEntry) {
+      this.#setVisible(
+        !boundaryEntry.isIntersecting &&
+          boundaryEntry.boundingClientRect.bottom <= this.#headerOffset,
+      );
     }
   };
 
@@ -72,19 +82,25 @@ class BackToTopObserver {
 }
 
 /**
- * @description Initialises the unowned return action when its hero reference is available.
+ * @description Initialises the unowned return action when the page declares a boundary.
  * @returns Nothing.
  */
 export function initialiseBackToTopObserver(): void {
   const action = document.querySelector<HTMLElement>('[data-back-to-top]');
-  const hero = document.querySelector<HTMLElement>('.hero');
+  const boundary = document.querySelector<HTMLElement>(
+    '[data-back-to-top-boundary]',
+  );
 
-  if (!action || !hero || action.dataset.backToTopOwned !== undefined) {
+  if (!action || !boundary || action.dataset.backToTopOwned !== undefined) {
     return;
   }
 
   const header = document.querySelector<HTMLElement>('.site-header');
 
   action.dataset.backToTopOwned = '';
-  new BackToTopObserver(action, hero, header?.offsetHeight ?? 0).initialise();
+  new BackToTopObserver(
+    action,
+    boundary,
+    header?.offsetHeight ?? 0,
+  ).initialise();
 }
