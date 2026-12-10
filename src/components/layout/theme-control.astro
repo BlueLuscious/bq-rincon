@@ -1,0 +1,95 @@
+---
+import { Moon, Sun } from '@lucide/astro';
+import IconButton from '../common/icon-button.astro';
+---
+
+<div class="theme-control" data-theme-control>
+  <IconButton id="site-theme-toggle" label="Modo oscuro" pressed={false}>
+    <Moon size={20} aria-hidden="true" />
+    <Sun size={20} slot="pressed-icon" aria-hidden="true" />
+  </IconButton>
+</div>
+
+<script>
+  import {
+    SITE_THEMES,
+    SITE_THEME_SYSTEM_DEFAULTS,
+  } from '../../data/site-themes';
+  import { ThemeManager } from '../../scripts/theme-manager';
+
+  /**
+   * @description Enhances the shared theme button once per document.
+   * @returns Nothing.
+   */
+  function initialiseThemeControl(): void {
+    /** @description Contains the control and reflects whether it is ready for use. */
+    const control = document.querySelector<HTMLElement>('[data-theme-control]');
+    /** @description Presents and changes the effective colour scheme. */
+    const toggle = control?.querySelector<HTMLButtonElement>('button');
+
+    if (
+      !control ||
+      !toggle ||
+      control.hasAttribute('data-theme-control-ready')
+    ) {
+      return;
+    }
+
+    /**
+     * @description Keeps the pressed state and the button's icon aligned with the theme.
+     * @param theme Identifier of the effective theme.
+     * @returns Nothing.
+     */
+    const presentTheme = (theme: keyof typeof SITE_THEMES): void => {
+      toggle.setAttribute(
+        'aria-pressed',
+        String(SITE_THEMES[theme].colourScheme === 'dark'),
+      );
+    };
+
+    /** @description Owns the local preference and resolves the effective appearance. */
+    const manager = new ThemeManager(document.documentElement, presentTheme);
+
+    /**
+     * @description Selects the default theme for the opposite colour scheme.
+     * @returns Nothing.
+     */
+    const toggleTheme = (): void => {
+      /** @description Identifies the colour scheme presented before this activation. */
+      const scheme = SITE_THEMES[manager.effectiveTheme].colourScheme;
+
+      manager.setPreference(
+        SITE_THEME_SYSTEM_DEFAULTS[scheme === 'dark' ? 'light' : 'dark'],
+      );
+    };
+
+    manager.initialise();
+    toggle.addEventListener('click', toggleTheme);
+    control.setAttribute('data-theme-control-ready', '');
+  }
+
+  initialiseThemeControl();
+</script>
+
+<style>
+  .theme-control {
+    display: none;
+  }
+
+  @supports (color: light-dark(white, black)) {
+    .theme-control {
+      display: grid;
+      visibility: hidden;
+    }
+
+    .theme-control[data-theme-control-ready] {
+      visibility: visible;
+    }
+
+    @media (scripting: none) {
+      .theme-control {
+        display: none;
+      }
+    }
+  }
+</style>

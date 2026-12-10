@@ -1,10 +1,16 @@
 :root {
+  color-scheme: light;
+
+  --colour-white: #fff;
   --colour-brand-teal: #02707a;
   --colour-brand-grey: #9a9a9c;
   --colour-text: #0b1b1d;
   --colour-shadow: #013d43;
-  --colour-border: #d1dcde;
-  --colour-background: #f3f7f8;
+  --colour-border-light: #d1dcde;
+  --colour-background-light: #f3f7f8;
+  --colour-muted-light: #526164;
+  --colour-surface-dark: #0f1a1d;
+  --colour-header-surface-light: rgb(255 255 255 / 94%);
   --colour-accent: #ed9802;
   --colour-whatsapp: #25d366;
   --colour-identifier-red: #c84347;
@@ -12,9 +18,14 @@
   --colour-identifier-sanitation: #24a191;
   --colour-identifier-purple: #835ca3;
   --colour-ink: var(--colour-text);
-  --colour-muted: #526164;
-  --colour-surface: #fff;
+  --colour-muted: var(--colour-muted-light);
+  --colour-border: var(--colour-border-light);
+  --colour-background: var(--colour-background-light);
+  --colour-surface: var(--colour-white);
   --colour-surface-subtle: var(--colour-background);
+  --colour-header-surface: var(--colour-header-surface-light);
+  --colour-logo-surface: var(--colour-white);
+  --colour-media-surface: var(--colour-text);
   --colour-brand-orange: var(--colour-accent);
   --colour-brand-orange-dark: color-mix(
     in srgb,
@@ -24,12 +35,15 @@
   --colour-brand-orange-light: color-mix(
     in srgb,
     var(--colour-accent) 28%,
-    white
+    var(--colour-white)
   );
-  --colour-focus: var(--colour-brand-teal);
-  --colour-on-brand: #fff;
+  --colour-link: var(--colour-brand-teal);
+  --colour-link-strong: var(--colour-shadow);
+  --colour-link-active: var(--colour-brand-orange-dark);
+  --colour-focus: var(--colour-link);
+  --colour-on-brand: var(--colour-white);
   --colour-on-dark-muted: #d8e5e3;
-  --colour-on-accent: var(--colour-ink);
+  --colour-on-accent: var(--colour-text);
   --gradient-sanitation-surface: linear-gradient(
     135deg,
     color-mix(in srgb, var(--colour-brand-teal) 6%, var(--colour-background)),
@@ -115,4 +129,37 @@
   --motion-duration-reveal: 720ms;
   --motion-easing-standard: cubic-bezier(0.16, 1, 0.3, 1);
   --transition-duration: var(--motion-duration-fast);
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    color-scheme: light dark;
+
+    --colour-ink: light-dark(var(--colour-text), #eaf3f3);
+    --colour-muted: light-dark(var(--colour-muted-light), #b3c5c5);
+    --colour-border: light-dark(var(--colour-border-light), #6b8a8d);
+    --colour-background: light-dark(var(--colour-background-light), #17272b);
+    --colour-surface: light-dark(
+      var(--colour-white),
+      var(--colour-surface-dark)
+    );
+    --colour-header-surface: light-dark(
+      var(--colour-header-surface-light),
+      color-mix(in srgb, var(--colour-surface-dark) 94%, transparent)
+    );
+    --colour-link: light-dark(var(--colour-brand-teal), #7bd8cf);
+    --colour-link-strong: light-dark(var(--colour-shadow), var(--colour-link));
+    --colour-link-active: light-dark(
+      var(--colour-brand-orange-dark),
+      var(--colour-brand-orange)
+    );
+  }
+
+  :root[data-theme='light'] {
+    color-scheme: light;
+  }
+
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+  }
 }

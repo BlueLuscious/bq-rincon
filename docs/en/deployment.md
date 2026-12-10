@@ -12,7 +12,7 @@ The deployed artefact remains the static `dist/` directory produced by Astro. No
 | ------------------ | ---------------------- | ----------------------- | ---------------------- | ---------------------------------------------------- |
 | Local development  | Current working branch | Local Astro server      | Absent                 | Disabled                                             |
 | Client preview     | `feature/deploy`       | Render Static Site      | Absent                 | Disabled in HTML, `robots.txt` and the HTTP response |
-| Railway validation | `staging`              | Railway static delivery | Absent                 | Disabled                                             |
+| Railway validation | `develop`              | Railway static delivery | Absent                 | Disabled                                             |
 | Production         | `master`               | Railway static delivery | `https://bqrincon.com` | Enabled only in this environment                     |
 
 The Render client-review address is [bq-rincon-preview.onrender.com](https://bq-rincon-preview.onrender.com/). It must not be supplied as `SITE_URL`, treated as the canonical public origin or added to a sitemap.
@@ -81,7 +81,7 @@ The dashboard rollback reuses the selected build artefact but does not restore c
 
 ## Railway delivery
 
-Railway validation follows `staging`, retains `SITE_INDEXABLE=false` and does not set `SITE_URL`. Production follows `master` and receives exactly `SITE_URL=https://bqrincon.com` and `SITE_INDEXABLE=true`. Preview, validation and production services must never share an environment variable group that can enable indexing.
+Railway validation runs in the `develop` environment from the `develop` branch, retains `SITE_INDEXABLE=false` and leaves `SITE_URL` unset. The `staging` branch is reserved for local testing. Railway production follows `master` and receives exactly `SITE_URL=https://bqrincon.com` and `SITE_INDEXABLE=true`. Preview, validation and production services must never share an environment variable group that can enable indexing.
 
 The tracked `Caddyfile` serves `dist/` without an application-route fallback, so an unknown path returns an HTTP `404` rather than a duplicate home page. It compresses responses, assigns immutable caching to generated Astro assets, removes its server signature and applies the required content-type, referrer, frame and permissions response headers. It also owns the permanent `www.bqrincon.com` redirect. Railway must register both custom hostnames before the redirect can receive requests, while DonWeb must route both names using the DNS values issued by Railway.
 

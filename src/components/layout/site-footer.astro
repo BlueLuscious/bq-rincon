@@ -20,6 +20,9 @@ const footerContacts = [
   BUSINESS_CONTACTS.bqRinconNeuquen,
 ] as const;
 
+/** @description Returns to the home hero without reloading the current home page. */
+const brandHomeHref = Astro.url.pathname === '/' ? '#top' : '/#top';
+
 /**
  * @description Provides the current year for the site ownership notice.
  */
@@ -47,7 +50,19 @@ const rinconDeLosSaucesMapUrl =
   <Container>
     <div class="site-footer-grid">
       <div class="site-footer-brand">
-        <img src={brandMark.src} alt="" width={64} height={64} loading="lazy" />
+        <a
+          class="site-footer-brand-link"
+          href={brandHomeHref}
+          aria-label="BQ Baños Químicos, volver al inicio"
+        >
+          <img
+            src={brandMark.src}
+            alt=""
+            width={64}
+            height={64}
+            loading="lazy"
+          />
+        </a>
         <div>
           <strong>BQ Baños Químicos</strong>
           <p>Soluciones sanitarias para obras, industrias y proyectos.</p>
@@ -170,15 +185,33 @@ const rinconDeLosSaucesMapUrl =
       </a>
     </div>
   </Container>
+  <a class="site-footer-back-to-top" href="#top" data-back-to-top-fallback>
+    Volver arriba
+  </a>
 </footer>
 
 <style>
   .site-footer {
+    position: relative;
     padding-block: var(--space-7)
       calc(var(--space-8) + var(--space-2) + env(safe-area-inset-bottom));
     color: var(--colour-on-brand);
     background: var(--colour-shadow);
     border-block-start: 0.25rem solid var(--colour-brand-orange);
+  }
+
+  .site-footer-back-to-top:not([hidden]) {
+    position: absolute;
+    inset-block-end: max(var(--space-4), env(safe-area-inset-bottom));
+    inset-inline-start: max(var(--space-4), env(safe-area-inset-left));
+    padding: var(--space-2);
+    color: var(--colour-on-brand);
+  }
+
+  @media (scripting: none) {
+    .site-footer-back-to-top {
+      display: none;
+    }
   }
 
   .site-footer-grid {
@@ -196,13 +229,19 @@ const rinconDeLosSaucesMapUrl =
     gap: var(--space-4);
   }
 
-  .site-footer-brand img {
+  .site-footer-brand-link {
+    --colour-focus: var(--colour-brand-orange-light);
+
     flex: 0 0 auto;
+    border-radius: var(--radius-medium);
+  }
+
+  .site-footer-brand-link img {
     width: 4rem;
     height: 4rem;
     padding: var(--space-1);
-    background: var(--colour-surface);
-    border-radius: var(--radius-medium);
+    background: var(--colour-logo-surface);
+    border-radius: inherit;
   }
 
   .site-footer-brand strong {
@@ -279,6 +318,7 @@ const rinconDeLosSaucesMapUrl =
 
   .footer-list .contact-whatsapp-link {
     display: inline-flex;
+    min-block-size: var(--space-5);
     gap: var(--space-1);
     align-items: center;
     color: var(--colour-on-dark-muted);
