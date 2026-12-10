@@ -1,5 +1,12 @@
 ---
-import { GraduationCap, HardHat, ShieldCheck } from '@lucide/astro';
+import {
+  ClipboardCheck,
+  GraduationCap,
+  HardHat,
+  ShieldCheck,
+} from '@lucide/astro';
+import { BUSINESS_CONTACTS } from '../../data/business-contacts';
+import Button from '../common/button.astro';
 import Section from '../common/section.astro';
 
 /**
@@ -55,13 +62,44 @@ const safetyPrinciples = [
         ))
       }
     </ul>
+
+    <article class="operation-callout" aria-labelledby="vaca-muerta-heading">
+      <div class="operation-content">
+        <span class="operation-mark" aria-hidden="true">
+          <ClipboardCheck size={24} stroke-width={1.8} />
+        </span>
+        <h3 id="vaca-muerta-heading">Preparados para operar en Vaca Muerta</h3>
+        <div class="operation-copy">
+          <p>
+            En BQ Rincón contamos con la documentación necesaria para brindar
+            nuestros servicios de alquiler, instalación y mantenimiento de baños
+            químicos en los yacimientos de la zona.
+          </p>
+          <p>
+            Trabajamos bajo los estándares de seguridad y las exigencias
+            documentales de la industria petrolera, gestionando las
+            habilitaciones de nuestro personal y vehículos, y utilizando las
+            plataformas de control documental requeridas por nuestros clientes.
+          </p>
+        </div>
+      </div>
+      <footer class="operation-panel">
+        <p>Compromiso, seguridad y respaldo operativo.</p>
+        <Button
+          href={BUSINESS_CONTACTS.bqRinconNeuquen.whatsappUrl}
+          variant="secondary"
+          ariaLabel="Consultar por mi proyecto en Vaca Muerta por WhatsApp"
+        >
+          Consultar por mi proyecto
+        </Button>
+      </footer>
+    </article>
   </div>
 </Section>
 
 <style>
   .safety-layout {
     display: grid;
-    gap: var(--space-7);
     align-items: start;
   }
 
@@ -94,7 +132,7 @@ const safetyPrinciples = [
     display: grid;
     gap: var(--space-5);
     padding: var(--space-6);
-    margin: 0;
+    margin: var(--space-7) 0 0;
     background: var(--colour-shadow);
     border-radius: var(--radius-large);
     box-shadow: var(--shadow-medium);
@@ -117,7 +155,7 @@ const safetyPrinciples = [
     place-items: center;
   }
 
-  h3 {
+  .safety-principles h3 {
     margin-block-end: var(--space-2);
     color: var(--colour-on-brand);
     font-size: 1.125rem;
@@ -129,10 +167,163 @@ const safetyPrinciples = [
     font-size: 0.9375rem;
   }
 
+  .operation-callout {
+    --operation-padding: clamp(
+      var(--space-5),
+      var(--space-4) + 1.5vw,
+      var(--space-6)
+    );
+    --operation-inner-radius: calc(var(--radius-large) - 1px);
+
+    position: relative;
+    display: grid;
+    margin-block-start: var(--space-6);
+    isolation: isolate;
+    background: var(--colour-surface);
+    border: 1px solid var(--colour-border);
+    border-radius: var(--radius-large);
+    box-shadow: var(--shadow-medium);
+  }
+
+  .operation-content {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-4);
+    align-content: start;
+    align-items: center;
+    padding: var(--operation-padding);
+    background: var(--gradient-logistics-surface);
+    border-start-start-radius: var(--operation-inner-radius);
+    border-start-end-radius: var(--operation-inner-radius);
+  }
+
+  .operation-mark {
+    display: inline-grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    color: var(--colour-on-brand);
+    background: var(--gradient-logistics-accent);
+    border-radius: var(--radius-medium);
+    place-items: center;
+  }
+
+  .operation-content h3 {
+    margin-block-end: 0;
+    font-size: clamp(1.2rem, 1.1rem + 0.45vw, 1.5rem);
+    line-height: 1.15;
+  }
+
+  .operation-copy {
+    display: grid;
+    max-width: 64ch;
+    grid-column: 1 / -1;
+    gap: var(--space-3);
+    color: var(--colour-muted);
+  }
+
+  .operation-copy p {
+    margin: 0;
+  }
+
+  .operation-panel {
+    --colour-focus: var(--colour-on-brand);
+
+    display: grid;
+    gap: var(--space-4);
+    align-content: center;
+    justify-items: start;
+    padding: var(--operation-padding);
+    color: var(--colour-on-brand);
+    background:
+      radial-gradient(
+        ellipse at 0 0,
+        color-mix(in srgb, var(--colour-brand-orange) 17%, transparent),
+        transparent 60%
+      ),
+      linear-gradient(
+        125deg,
+        var(--colour-shadow) 45%,
+        color-mix(in srgb, var(--colour-shadow) 58%, var(--colour-brand-teal))
+      );
+    border-end-start-radius: var(--operation-inner-radius);
+    border-end-end-radius: var(--operation-inner-radius);
+  }
+
+  .operation-panel p {
+    max-width: 22ch;
+    padding-inline-start: var(--space-3);
+    margin: 0;
+    border-inline-start: 0.125rem solid var(--colour-brand-orange);
+    font-size: clamp(1.125rem, 0.95rem + 0.75vw, 1.5rem);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.35;
+    text-wrap: pretty;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .operation-callout::before {
+      --operation-halo-colour: color-mix(
+        in srgb,
+        var(--colour-brand-orange) 58%,
+        transparent
+      );
+
+      position: absolute;
+      z-index: -1;
+      pointer-events: none;
+      border-radius: inherit;
+      opacity: 0;
+      content: '';
+      inset: 0;
+      animation: operation-halo 3.2s ease-out infinite;
+    }
+  }
+
+  @keyframes operation-halo {
+    0% {
+      box-shadow: 0 0 0.3125rem 0.0625rem var(--operation-halo-colour);
+      opacity: 0;
+    }
+
+    12% {
+      opacity: 0.85;
+    }
+
+    36%,
+    100% {
+      box-shadow: 0 0 0.625rem 0.25rem var(--operation-halo-colour);
+      opacity: 0;
+    }
+  }
+
   @media (width >= 56rem) {
     .safety-layout {
-      grid-template-columns: minmax(0, 1fr) minmax(22rem, 0.8fr);
-      gap: clamp(4rem, 8vw, 8rem);
+      grid-template-columns:
+        [intro-start] minmax(0, 1fr)
+        clamp(4rem, 8vw, 8rem)
+        [panel-start] minmax(22rem, 0.8fr) [panel-end];
+    }
+
+    .safety-principles {
+      grid-column: panel-start / panel-end;
+      margin-block-start: 0;
+    }
+
+    .operation-callout {
+      grid-template-columns: subgrid;
+      grid-column: intro-start / panel-end;
+    }
+
+    .operation-content {
+      grid-column: intro-start / panel-start;
+      border-start-end-radius: 0;
+      border-end-start-radius: var(--operation-inner-radius);
+    }
+
+    .operation-panel {
+      grid-column: panel-start / panel-end;
+      border-start-end-radius: var(--operation-inner-radius);
+      border-end-start-radius: 0;
     }
   }
 </style>
