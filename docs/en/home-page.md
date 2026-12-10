@@ -25,12 +25,12 @@ The shared document layout renders, in order:
 The home page owns one primary heading. Its content then proceeds through:
 
 1. a hero introducing solutions for construction, industrial and project-based work;
-2. a client section containing approved references to previous work, with supplied logos where authorised;
-3. a service section containing the six approved portable-sanitation categories followed by a distinct featured block for surveillance-cabin hire;
-4. a workflow section describing planning, preparation, scheduled service and final inspection;
-5. a safety section describing protective equipment, procedures and continuous training;
-6. an about section covering the family business, its history, its operating principles and location-dependent service in Vaca Muerta from the Rincón de los Sauces base;
-7. a compact selection of field photographs with a link to the complete gallery.
+2. a service section containing the six approved portable-sanitation categories followed by a distinct featured block for surveillance-cabin hire;
+3. a workflow section describing planning, preparation, scheduled service and final inspection;
+4. a safety section describing protective equipment, procedures and continuous training;
+5. an about section covering the family business, its history, its operating principles and location-dependent service in Vaca Muerta from the Rincón de los Sauces base;
+6. a compact selection of field photographs with a link to the complete gallery;
+7. a client section containing approved references to previous work, with supplied logos where authorised, directly before the footer.
 
 Heading levels follow that hierarchy. Section navigation uses same-page fragments so it remains functional without a client runtime.
 
